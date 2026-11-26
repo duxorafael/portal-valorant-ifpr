@@ -19,3 +19,6 @@ server/.env
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Notas de contexto da IA (não vão pra entrega)
+GEMINI.md
