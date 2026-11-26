@@ -148,7 +148,9 @@ export default function Contatos() {
               </div>
               <div className="social-actions">
                 <a
-                  href={`mailto:${email}`}
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`}
+                  target="_blank"
+                  rel="noreferrer"
                   className="btn-social-action"
                   style={{ flex: 1 }}
                 >
@@ -237,7 +239,12 @@ export default function Contatos() {
                 Drex#Nay0o (Radiante Top #14)
               </div>
               <div className="social-actions">
-                <Link to="/tracker" className="btn-social-action">
+                <Link
+                  to="/tracker"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-social-action"
+                >
                   <Gamepad2 size={16} /> Ver no Tracker
                 </Link>
               </div>
@@ -258,12 +265,14 @@ export default function Contatos() {
                 Ciência da Computação (BCC)
               </div>
               <div className="social-actions">
-                <span
+                <a
+                  href="https://ifpr.edu.br/pinhais/"
+                  target="_blank"
+                  rel="noreferrer"
                   className="btn-social-action"
-                  style={{ cursor: 'default', opacity: 0.9 }}
                 >
-                  Graduando (4º Período)
-                </span>
+                  <ExternalLink size={16} /> Graduando (4º Período)
+                </a>
               </div>
             </div>
 
@@ -282,12 +291,14 @@ export default function Contatos() {
                 Robótica Educacional & Hardware
               </div>
               <div className="social-actions">
-                <span
+                <a
+                  href="https://pinhais.atende.net/subportal/secretaria-municipal-de-educacao"
+                  target="_blank"
+                  rel="noreferrer"
                   className="btn-social-action"
-                  style={{ cursor: 'default' }}
                 >
-                  Estagiário de Robótica
-                </span>
+                  <ExternalLink size={16} /> Estagiário de Robótica
+                </a>
               </div>
             </div>
           </div>
