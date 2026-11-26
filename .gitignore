@@ -1,0 +1,21 @@
+# Dependências do Node
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build de produção do Vite
+client/dist/
+dist/
+
+# Variáveis de ambiente locais
+.env
+server/.env
+
+# Arquivos temporários de memória do SQLite
+*.sqlite-wal
+*.sqlite-shm
+
+# Logs e sistema
+npm-debug.log*
+.DS_Store
+Thumbs.db

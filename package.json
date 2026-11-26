@@ -1,0 +1,15 @@
+{
+  "name": "portal-valorant-ifpr",
+  "version": "2.0.0",
+  "description": "Portal & Tracker de Valorant - Projeto Final de Desenvolvimento Web (IFPR Pinhais)",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "start": "concurrently \"npm run start --prefix server\" \"npm run preview --prefix client\"",
+    "build": "npm run build --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
