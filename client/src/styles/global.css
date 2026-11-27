@@ -2103,39 +2103,56 @@ main {
 
 
 /* ==========================================================================
-   ANIMAÇÃO DE EXPANSÃO / ZOOM ("VINDO PRA CIMA") + VIEW TRANSITIONS API
+   ANIMAÇÃO SPEED RAMP (RÁPIDO -> DEVAGAR NO MEIO -> RÁPIDO) + VIEW TRANSITIONS
    ========================================================================== */
 
 .news-carousel-card.zoom-forward {
-  animation: carrosselComeForward 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: carrosselComeForward 0.54s linear forwards;
   border-color: #ff4655;
   box-shadow: 0 0 35px rgba(255, 70, 85, 0.55);
 }
 
 .card.zoom-forward-card {
-  animation: carrosselComeForward 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: carrosselComeForward 0.54s linear forwards;
   border-color: #ff4655;
 }
 
+/* Speed Ramp: arranca rápido (0-25%), flutua devagar no meio (25-75%) e acelera no final (75-100%) */
 @keyframes carrosselComeForward {
   0% {
-    transform: scale(1);
+    transform: scale(1) translateY(0);
     opacity: 1;
   }
+  25% {
+    transform: scale(1.06) translateY(-4px);
+    opacity: 0.98;
+  }
+  75% {
+    transform: scale(1.08) translateY(-6px);
+    opacity: 0.95;
+  }
   100% {
-    transform: scale(1.12) translateY(-8px);
-    opacity: 0.85;
+    transform: scale(1.16) translateY(-10px);
+    opacity: 0.82;
   }
 }
 
 .noticia-enter-forward {
-  animation: noticiaRevealForward 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: noticiaRevealForward 0.62s linear forwards;
 }
 
 @keyframes noticiaRevealForward {
   0% {
-    transform: scale(0.9) translateY(18px);
+    transform: scale(0.88) translateY(22px);
     opacity: 0;
+  }
+  25% {
+    transform: scale(0.96) translateY(7px);
+    opacity: 0.78;
+  }
+  75% {
+    transform: scale(0.98) translateY(3px);
+    opacity: 0.92;
   }
   100% {
     transform: scale(1) translateY(0);
@@ -2145,6 +2162,6 @@ main {
 
 ::view-transition-old(noticia-capa-hero),
 ::view-transition-new(noticia-capa-hero) {
-  animation-duration: 0.42s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-duration: 0.58s;
+  animation-timing-function: cubic-bezier(0.85, 0, 0.15, 1);
 }

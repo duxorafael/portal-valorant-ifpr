@@ -20,7 +20,7 @@ export default function Noticias() {
     setCurrentIndex((prev) => (prev === noticiasData.length - 1 ? 0 : prev + 1));
   };
 
-  // Abre a notícia com animação de "vir pra cima" + View Transitions API
+  // Abre a notícia com curva Speed Ramp (rápido -> lento no meio -> rápido no final)
   const abrirNoticiaComZoom = (e, slug) => {
     e.preventDefault();
     if (zoomingSlug) return;
@@ -35,7 +35,7 @@ export default function Noticias() {
       } else {
         navigate(`/noticias/${slug}`);
       }
-    }, 240);
+    }, 520);
   };
 
   const currentNotice = noticiasData[currentIndex];
