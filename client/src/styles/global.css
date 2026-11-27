@@ -1039,11 +1039,8 @@ div.agt-ult.active {
 }
 
 
-/* ==========================================================================
-   NOVOS COMPONENTES E ESTILOS FULL-STACK (WIKI, TRACKER DINÂMICO, RECLAMAÇÕES)
-   ========================================================================== */
+/*---------------------------------------------------TRACKER E BUSCA---------------------------------------------------*/
 
-/* Barra de busca do Tracker */
 .tracker-search-box {
   display: flex;
   gap: 12px;
@@ -1100,7 +1097,7 @@ div.agt-ult.active {
   transform: translateY(1px);
 }
 
-/* Histórico de buscas recentes */
+/* ultimas pesquisas */
 .search-history-container {
   margin: 15px 0 25px;
   text-align: center;
@@ -1131,7 +1128,7 @@ div.agt-ult.active {
   background-color: rgba(255, 70, 85, 0.1);
 }
 
-/* MINI WIKI DE AGENTES */
+/*---------------------------------------------------WIKI DOS AGENTES---------------------------------------------------*/
 .wiki-filters {
   display: flex;
   gap: 10px;
@@ -1234,7 +1231,7 @@ div.agt-ult.active {
   height: 16px;
 }
 
-/* MODAL DE AGENTE */
+/* modal das skills do boneco */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1313,7 +1310,7 @@ div.agt-ult.active {
   flex-shrink: 0;
 }
 
-/* RECLAME AQUI - MURAL E FORMULÁRIO */
+/*---------------------------------------------------FORMULARIO E MURAL RECLAME AQUI---------------------------------------------------*/
 .reclamacao-form-card {
   background: #1f2730;
   border: 1px solid #2e3844;
@@ -1422,7 +1419,7 @@ div.agt-ult.active {
   color: #ff4655;
 }
 
-/* CLIPES DESTAQUES (2 por linha grandes para caber controle de volume) */
+/*---------------------------------------------------CLIPES---------------------------------------------------*/
 .clipes-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1463,9 +1460,7 @@ div.agt-ult.active {
   padding: 12px 15px;
 }
 
-/* ==========================================================================
-   PERFIL DO DEV & CARDS SOCIAIS (CONTATOS)
-   ========================================================================== */
+/*---------------------------------------------------PERFIL E REDES (CONTATOS)---------------------------------------------------*/
 .profile-container {
   display: flex;
   flex-direction: column;
@@ -1673,7 +1668,7 @@ div.agt-ult.active {
   transition: all 0.2s ease;
 }
 
-/* Cores específicas por rede */
+/* cores de cada card */
 .social-card.github .social-icon-box {
   background-color: rgba(255, 255, 255, 0.1);
   color: #fff;
@@ -1784,15 +1779,12 @@ div.agt-ult.active {
 }
 
 
-/* ==========================================================================
-   LARGURA AMPLIADA, TWITCH, MEU SETUP E CARROSSEL REDONDO
-   ========================================================================== */
+/*---------------------------------------------------SETUP DO PC---------------------------------------------------*/
 
 main {
   max-width: 1120px;
 }
 
-/* Card da Twitch */
 .social-card.twitch .social-icon-box {
   background-color: rgba(145, 70, 255, 0.16);
   color: #a970ff;
@@ -1808,7 +1800,6 @@ main {
   background-color: #772ce8;
 }
 
-/* Seção Meu Setup & Periféricos */
 .setup-section {
   margin-top: 10px;
 }
@@ -1925,9 +1916,7 @@ main {
   }
 }
 
-/* ==========================================================================
-   CARROSSEL DE NOTÍCIAS PREMIUM (BOTÕES REDONDOS CENTRALIZADOS NA FOTO)
-   ========================================================================== */
+/*---------------------------------------------------CARROSSEL DE NOTICIAS---------------------------------------------------*/
 
 .news-carousel-section {
   max-width: 780px;
@@ -1989,7 +1978,7 @@ main {
   letter-spacing: 0.8px;
 }
 
-/* Botões Redondos Cravados no Meio da Foto */
+/* botoes do carrossel */
 .news-carousel-nav-btn {
   position: absolute;
   top: 50%;
@@ -2102,9 +2091,7 @@ main {
 }
 
 
-/* ==========================================================================
-   ANIMAÇÃO SPEED RAMP (RÁPIDO -> DEVAGAR NO MEIO -> RÁPIDO) + VIEW TRANSITIONS
-   ========================================================================== */
+/*---------------------------------------------------ANIMACAO DE ABRIR NOTICIA---------------------------------------------------*/
 
 .news-carousel-card.zoom-forward {
   animation: carrosselComeForward 0.54s linear forwards;
@@ -2117,7 +2104,6 @@ main {
   border-color: #ff4655;
 }
 
-/* Speed Ramp: arranca rápido (0-25%), flutua devagar no meio (25-75%) e acelera no final (75-100%) */
 @keyframes carrosselComeForward {
   0% {
     transform: scale(1) translateY(0);

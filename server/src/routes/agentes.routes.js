@@ -3,9 +3,9 @@ const router = express.Router();
 
 let cachedAgents = null;
 let lastFetchTime = 0;
-const CACHE_TTL_MS = 1000 * 60 * 60; // 1 hora de cache
+const CACHE_TTL_MS = 1000 * 60 * 60;
 
-// GET /api/agentes - Lista todos os agentes em PT-BR
+/*---------------------------------------------------ROTA DOS AGENTES---------------------------------------------------*/
 router.get('/', async (req, res) => {
   const now = Date.now();
 
@@ -50,7 +50,6 @@ router.get('/', async (req, res) => {
     res.json({ success: true, source: 'upstream', data: agents });
   } catch (error) {
     console.error('Erro ao buscar agentes:', error);
-    // Se der erro mas tivermos cache antigo, retorna ele
     if (cachedAgents) {
       return res.json({ success: true, source: 'stale-cache', data: cachedAgents });
     }

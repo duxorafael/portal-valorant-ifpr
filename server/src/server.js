@@ -5,7 +5,6 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 
-// Inicializa banco de dados
 require('./database');
 
 const reclamacoesRoutes = require('./routes/reclamacoes.routes');
@@ -15,16 +14,14 @@ const agentesRoutes = require('./routes/agentes.routes');
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-// Middlewares
 app.use(cors());
 app.use(express.json());
 
-// Rotas da API
+/*---------------------------------------------------ROTAS---------------------------------------------------*/
 app.use('/api/reclamacoes', reclamacoesRoutes);
 app.use('/api/tracker', trackerRoutes);
 app.use('/api/agentes', agentesRoutes);
 
-// Healthcheck
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'online',

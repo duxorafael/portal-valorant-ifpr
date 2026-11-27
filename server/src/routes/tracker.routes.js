@@ -4,7 +4,7 @@ const db = require('../database');
 
 const DEFAULT_API_KEY = 'HDEV-7c3e8b8a-8640-4202-9023-0bf19f53c70d';
 
-// GET /api/tracker/historico - Retorna as últimas buscas salvas no banco (sem duplicatas)
+/*---------------------------------------------------HISTORICO DE BUSCAS---------------------------------------------------*/
 router.get('/historico', (req, res) => {
   try {
     const stmt = db.prepare(`
@@ -26,7 +26,7 @@ router.get('/historico', (req, res) => {
   }
 });
 
-// GET /api/tracker/:nick/:tag - Consulta dados do jogador, calcula estatísticas e salva no SQLite
+/*---------------------------------------------------BUSCA DO JOGADOR NA API---------------------------------------------------*/
 router.get('/:nick/:tag', async (req, res) => {
   const { nick, tag } = req.params;
 
@@ -44,7 +44,7 @@ router.get('/:nick/:tag', async (req, res) => {
   };
 
   try {
-    // 1. Consulta MMR
+    // puxa rank e rr
     const mmrResp = await fetch(mmrUrl, { headers });
     if (mmrResp.status === 401 || mmrResp.status === 403) {
       return res.status(403).json({ success: false, error: 'Chave da HenrikDev API recusada pela Riot/HenrikDev.' });
@@ -63,7 +63,7 @@ router.get('/:nick/:tag', async (req, res) => {
     const mmrChange = playerData.mmr_change_to_last_game ?? 0;
     const elo = playerData.elo ?? 0;
 
-    // 2. Consulta Matches para K/D e HS%
+    // puxa as ultimas 10 partidas pra calcular kd e hs%
     let stats = {
       kd: '0.00',
       hsPercent: '0%',
@@ -83,8 +83,6 @@ router.get('/:nick/:tag', async (req, res) => {
         let totalLegshots = 0;
 
         matches.forEach((match) => {
-          // Na v4 da HenrikDev, match.players é uma lista direta de jogadores.
-          // Na v3 anterior, era match.players.all_players. Suportamos ambos:
           const players = Array.isArray(match.players)
             ? match.players
             : (match.players?.all_players || []);
@@ -116,7 +114,7 @@ router.get('/:nick/:tag', async (req, res) => {
       console.warn('Não foi possível calcular estatísticas das partidas:', matchesErr.message);
     }
 
-    // 3. Salva no banco de dados SQLite (Remove consulta anterior do mesmo jogador para não repetir)
+    // salva no banco (apaga o antigo antes pra não ficar repetido)
     try {
       db.prepare(`
         DELETE FROM historico_buscas 

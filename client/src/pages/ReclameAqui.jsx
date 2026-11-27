@@ -13,7 +13,6 @@ export default function ReclameAqui() {
     }
   });
 
-  // Estados do formulário
   const [autor, setAutor] = useState('');
   const [categoria, setCategoria] = useState('matchmaking');
   const [titulo, setTitulo] = useState('');
@@ -115,7 +114,7 @@ export default function ReclameAqui() {
         </div>
       </section>
 
-      {/* Formulário de Nova Reclamação */}
+      {/* formulario */}
       <section className="reclamacao-form-card">
         <h3 style={{ margin: '0 0 15px', color: '#ff4655', justifyContent: 'flex-start' }}>
           Deixe sua indignação registrada
@@ -191,7 +190,7 @@ export default function ReclameAqui() {
         </form>
       </section>
 
-      {/* Mural das Reclamações Cadastradas */}
+      {/* mural de reclamacoes */}
       <section className="lista-reclamacoes">
         <div className="titulo-lista">
           <h3>Mural de Reclamações Recentes</h3>

@@ -22,7 +22,7 @@ export default function Tracker() {
   const [activeSkills, setActiveSkills] = useState({});
   const skillRefs = useRef({});
 
-  // Busca histórico de pesquisas recentes salvas no SQLite
+  /*---------------------------------------------------HISTORICO E BUSCA---------------------------------------------------*/
   const fetchHistorico = async () => {
     try {
       const res = await fetch('/api/tracker/historico');
@@ -72,20 +72,19 @@ export default function Tracker() {
     buscarJogador('Drex', 'Nay0o');
   }, []);
 
-  // Detector de Scroll Preciso: Só acende cada habilidade quando ela entra na linha de visão real da tela!
+  /*---------------------------------------------------SKILLS DO CYPHER NO SCROLL---------------------------------------------------*/
   useEffect(() => {
     const skillKeys = ['classe', 'cage', 'cam', 'trip', 'ult'];
 
     const checkSkillsOnScroll = () => {
-      // Se ainda estiver no topo da página sem rolar, mantém tudo apagado
       if (window.scrollY < 120) {
         setActiveSkills({});
         return;
       }
 
       const windowH = window.innerHeight;
-      const triggerBottom = windowH * 0.78; // Só acende quando já subiu 22% pra dentro da tela
-      const triggerTop = windowH * 0.12;    // Apaga se subir demais pro topo
+      const triggerBottom = windowH * 0.78;
+      const triggerTop = windowH * 0.12;
 
       setActiveSkills((prev) => {
         let changed = false;
@@ -125,7 +124,7 @@ export default function Tracker() {
     }));
   };
 
-  // Verifica se o rank atual corresponde a um dos elos da régua
+  // marca qual rank acender na regua
   const isCurrentRank = (rankKey) => {
     if (!playerData || !playerData.rank) return false;
     return playerData.rank.toLowerCase().includes(rankKey);
@@ -142,7 +141,7 @@ export default function Tracker() {
         </p>
       </div>
 
-      {/* Formulário de Busca Dinâmica */}
+      {/* busca de jogador */}
       <section className="tracker-search-box">
         <div className="tracker-input-group">
           <input
@@ -167,7 +166,7 @@ export default function Tracker() {
         </button>
       </section>
 
-      {/* Últimas pesquisas (apenas Nome#Tag, sem rank ao lado) */}
+      {/* ultimas pesquisas */}
       {historico.length > 0 && (
         <div className="search-history-container">
           <small style={{ color: '#a1a1aa' }}>Últimas pesquisas:</small>
@@ -274,7 +273,7 @@ export default function Tracker() {
         </div>
       )}
 
-      {/* Showcase Interativo do Cypher (Acende na sua frente ao rolar o scroll!) */}
+      {/* parte do cypher */}
       <div style={{ marginTop: '40px' }}>
         <h1>Meu boneco favorito</h1>
         <div className="intro">

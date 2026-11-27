@@ -8,6 +8,7 @@ export default function Noticias() {
   const [zoomingSlug, setZoomingSlug] = useState(null);
   const navigate = useNavigate();
 
+  /*---------------------------------------------------CARROSSEL---------------------------------------------------*/
   const prevSlide = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -20,7 +21,6 @@ export default function Noticias() {
     setCurrentIndex((prev) => (prev === noticiasData.length - 1 ? 0 : prev + 1));
   };
 
-  // Abre a notícia com curva Speed Ramp (rápido -> lento no meio -> rápido no final)
   const abrirNoticiaComZoom = (e, slug) => {
     e.preventDefault();
     if (zoomingSlug) return;

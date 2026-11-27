@@ -2,12 +2,12 @@ const express = require('express');
 const router = express.Router();
 const db = require('../database');
 
-// Estruturas em memória para proteção Anti-Flood / Rate Limiting por IP
-const postCooldowns = new Map(); // ip -> timestamp do último post
-const likeRecords = new Set();   // "ip:postId" -> evita flood de likes no mesmo post
-const POST_COOLDOWN_MS = 60 * 1000; // 60 segundos entre posts do mesmo IP
+/*---------------------------------------------------CONTROLE DE SPAM---------------------------------------------------*/
+const postCooldowns = new Map();
+const likeRecords = new Set();
+const POST_COOLDOWN_MS = 60 * 1000;
 
-// GET /api/reclamacoes - Lista todas as reclamações
+/*---------------------------------------------------ROTAS DO RECLAME AQUI---------------------------------------------------*/
 router.get('/', (req, res) => {
   try {
     const stmt = db.prepare('SELECT * FROM reclamacoes ORDER BY criado_em DESC, id DESC');
@@ -19,7 +19,7 @@ router.get('/', (req, res) => {
   }
 });
 
-// POST /api/reclamacoes - Cadastra uma nova reclamação (com proteção Anti-Flood)
+// cria reclamação nova
 router.post('/', (req, res) => {
   try {
     const clientIp = req.ip || req.connection?.remoteAddress || 'unknown';
@@ -71,7 +71,7 @@ router.post('/', (req, res) => {
   }
 });
 
-// POST /api/reclamacoes/:id/like - Apoiar uma reclamação (limitado a 1 apoio por IP/post)
+// botao de curtir (1 por pessoa)
 router.post('/:id/like', (req, res) => {
   try {
     const { id } = req.params;

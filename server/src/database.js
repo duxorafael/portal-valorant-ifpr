@@ -4,10 +4,9 @@ const path = require('path');
 const dbPath = path.resolve(__dirname, '../database.sqlite');
 const db = new Database(dbPath);
 
-// Habilita WAL mode para maior performance e concorrência
 db.pragma('journal_mode = WAL');
 
-// Inicializa tabelas
+/*---------------------------------------------------TABELAS DO BANCO---------------------------------------------------*/
 db.exec(`
   CREATE TABLE IF NOT EXISTS historico_buscas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -30,7 +29,7 @@ db.exec(`
   );
 `);
 
-// Insere dados iniciais no mural de reclamações caso esteja vazio (mantendo o conteúdo original autoral do Ale!)
+// reclamações padrões caso o banco esteja zerado
 const countReclamacoes = db.prepare('SELECT COUNT(*) as total FROM reclamacoes').get();
 if (countReclamacoes.total === 0) {
   const insert = db.prepare(`

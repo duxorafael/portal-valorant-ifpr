@@ -15,7 +15,6 @@ export default function WikiAgentes() {
         const json = await res.json();
 
         if (json.success && Array.isArray(json.data)) {
-          // Filtra agentes válidos que possuem ícone
           const validos = json.data.filter((ag) => ag.displayIcon && ag.displayName);
           setAgentes(validos);
         } else {
@@ -49,7 +48,7 @@ export default function WikiAgentes() {
         </p>
       </section>
 
-      {/* Filtros de Classe */}
+      {/* filtros de classe */}
       <div className="wiki-filters">
         {roles.map((role) => (
           <button
@@ -74,7 +73,7 @@ export default function WikiAgentes() {
         </p>
       )}
 
-      {/* Grid de Agentes */}
+      {/* lista de bonecos */}
       {!loading && !error && (
         <div className="agents-grid">
           {agentesFiltrados.map((agente) => (
@@ -106,7 +105,7 @@ export default function WikiAgentes() {
         </div>
       )}
 
-      {/* Modal Detalhado do Agente */}
+      {/* modal com as skills */}
       {agenteSelecionado && (
         <div className="modal-overlay" onClick={() => setAgenteSelecionado(null)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
