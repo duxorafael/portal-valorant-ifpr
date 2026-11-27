@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "description": "Portal & Tracker de Valorant - Projeto Final de Desenvolvimento Web (IFPR Pinhais)",
   "scripts": {
+    "postinstall": "npm install --prefix server && npm install --prefix client",
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",
