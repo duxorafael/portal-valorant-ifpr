@@ -49,19 +49,17 @@ O **Portal & Tracker Valorant** é uma aplicação web completa desenvolvida com
 * **Node.js** instalado (versão 18 ou superior).
 
 ### Passo Único (Execução Integrada):
-Na pasta raiz do projeto, instale as dependências e inicie o ambiente com:
+Na pasta raiz do projeto, instale as dependências (o `postinstall` já instala automaticamente o `server` e o `client`) e inicie o ambiente com:
 
 ```bash
-# 1. Instalar dependências da raiz
+# 1. Instalar todas as dependências (raiz, server e client)
 npm install
 
-# 2. Instalar dependências do server e client (se ainda não instalou)
-npm install --prefix server
-npm install --prefix client
-
-# 3. Iniciar Front-end e Back-end juntos
+# 2. Iniciar Front-end e Back-end juntos
 npm run dev
 ```
+
+*(Opcional: caso deseje usar sua própria chave da HenrikDev API, crie um arquivo `server/.env` baseado no modelo `PORT=3001` e `HENRIK_API_KEY=sua_chave`.)*
 
 * **Front-end:** [http://localhost:5173](http://localhost:5173)
 * **Back-end API:** [http://localhost:3001](http://localhost:3001)
